@@ -1,0 +1,2 @@
+# Keamanan
+Jangan sertakan data sekolah, database, log pribadi, token, atau kunci dalam issue/PR. Laporkan kerentanan secara privat kepada pengelola, jangan publikasikan detail eksploitasi sebelum perbaikan. ARKAS read-only; gunakan ekspor resmi jika format terlindungi. Server loopback saja secara default. Pembaruan hanya paket rilis terverifikasi; kunci privat di luar repo. Backup sebelum migrasi dan rollback jika gagal.
