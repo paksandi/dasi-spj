@@ -1,0 +1,2 @@
+# Pedoman agen
+Baca ROADMAP.md dan PROGRES.md sebelum bekerja. Jangan mengubah ARKAS, mengambil kredensial, membongkar enkripsi atau mengunggah data nyata. Gunakan data sintetis. Port default 9193; bind loopback, fallback otomatis, larang 5774/8535. Uji setiap perubahan, catat hasil aktual dan hambatan, commit kecil. Jangan rilis tanpa review. Pembaruan wajib paket bertanda tangan, backup dan rollback. Jangan mengklaim pengujian Windows bila belum dijalankan.
