@@ -4,7 +4,7 @@
 |---|---|
 | P00 | Repo, dokumen, keamanan |
 | P01 | Audit ARKAS read-only dan format BKU |
-| P02 | Konektor, deteksi, impor, deduplikasi |
+| P02 | Uji impor BKU sintetis, rekonsiliasi dan deduplikasi. Konektor langsung menunggu jalur baca terverifikasi |
 | P03 | Go, SQLite, login, localhost 9193 dan fallback |
 | P04 | UI responsif dan CSS |
 | P05 | Transaksi dan rekonsiliasi |
