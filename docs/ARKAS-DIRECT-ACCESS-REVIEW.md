@@ -30,3 +30,6 @@ Mode SQLCipher bersifat eksperimental dan belum diuji: memerlukan driver sqlciph
 - Mode `--engine sqlcipher` hanya untuk akses dengan kunci dan parameter yang sah setelah driver diverifikasi; jangan mengulang pengujian tanpa prasyarat itu.
 
 Gerbang berikutnya: validasi SQLCipher sintetis menggunakan driver terverifikasi, lalu pengujian konektor langsung dengan salinan ARKAS dan akses yang diizinkan, kemudian pemetaan transaksi dan rekonsiliasi. Belum ada rilis atau merge main.
+
+## Validasi Windows 28 Desember 2026
+Operator memasang sqlcipher3 0.7.0 pada venv Python 3.14 Windows amd64. PRAGMA cipher_version melaporkan 4.22.0 community. Operator menjalankan tools/test_arkas_sqlcipher.py dari commit 3011e8061dbda889723257c95fc26c8f5b5c7724. Screenshot hasil: Ran 4 tests in 1.119s; OK. Pembacaan fixture terenkripsi, penolakan SQLite biasa, penolakan tulis, dan penolakan kunci sintetis salah lulus. Pesan HMAC pada uji negatif sesuai ekspektasi. Bukti dilaporkan operator, bukan eksekusi ulang oleh agen. Tidak ada data transaksi asli atau kredensial yang digunakan. Gerbang driver SQLCipher sintetis Windows lulus; akses ARKAS asli tetap belum terverifikasi. Prasyarat berikutnya adalah konfigurasi dan kunci yang diperoleh melalui akses yang diizinkan, atau sumber ekspor yang didukung. Jangan mengunggah data/kunci atau mencoba menebak kunci.
