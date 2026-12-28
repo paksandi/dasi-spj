@@ -13,3 +13,20 @@
 
 ## Keputusan
 Koneksi langsung tetap menjadi prioritas investigasi, tetapi belum siap implementasi produksi. Prasyarat: mekanisme akses baca yang diizinkan beserta parameter yang sesuai dan uji lokal atas salinan database. Tidak membongkar enkripsi, menyalin kode berlisensi tidak kompatibel atau mengunggah database sekolah. Tidak perlu membeli alat pembaca tambahan. Tidak ada hasil ekstraksi transaksi aktif pada tahap ini.
+
+## Bukti pembanding 28 Desember 2026
+Operator menguji SPJ BOSP v1.4.8 pada Windows. Dialog Data BKU melaporkan sumber arkas.db dan menemukan 373 baris BPU/BNU serta 52 baris pajak untuk BOS Reguler 2026. Ini bukti pembacaan yang dilaporkan aplikasi pembanding, bukan validasi independen atas SQLCipher, isi transaksi, atau rekonsiliasi. Bukti tangkapan layar tidak dimasukkan ke repo publik.
+
+## Tool independen P02
+`tools/arkas_probe.py` adalah alat diagnostik Python sementara; Go tetap target aplikasi utama. Tidak ada kode aplikasi pembanding yang disalin. Tidak mengirim data, tidak menyimpan kunci, tidak mengekspor transaksi. Koneksi membuka salinan dengan URI read-only/immutable dan query_only. Sidecar WAL/SHM/journal ditolak; salinan harus konsisten setelah aplikasi ditutup. Hash isi dibandingkan sebelum dan sesudah pembacaan. Hanya jumlah tabel biasa dan hitungan tabel yang sudah dikenal (kas_umum, kas_umum_nota, anggaran) dikeluarkan; hitungan mentah tidak setara dengan baris hasil sinkronisasi pembanding.
+
+Uji aktual Linux, Python sqlite3 3.46.1: `python tools/arkas_probe.py --self-test` lulus (hitungan sintetis, penolakan DELETE, hash tetap, penolakan sidecar dan file tidak valid). Uji path tidak ada menghasilkan FileNotFoundError dan exit 1. Blob kode di GitHub diverifikasi identik dengan kode yang diuji: 5680ede799a3b064e56b93ebe9b68efc1d5f0758.
+
+Mode SQLCipher bersifat eksperimental dan belum diuji: memerlukan driver sqlcipher3 yang kompatibel, kunci akses yang diizinkan serta parameter yang benar. Tidak ada tebakan kunci atau pengambilan kredensial. Referensi API: https://www.zetetic.net/sqlcipher/sqlcipher-api/ dan https://github.com/coleifer/sqlcipher3 . Driver belum tersedia di lingkungan Linux pengujian, Windows dan ARKAS aktif belum diuji. Jangan memasang driver sembarang dari internet. Jangan membagikan kunci atau database asli.
+
+### Cara menjalankan
+- `py -3 tools/arkas_probe.py --self-test` (Windows dengan Python).
+- `py -3 tools/arkas_probe.py --copy "C:\Users\User\Desktop\UJI-ARKAS\arkas.db"` (SQLite standar; diperkirakan gagal pada kandidat aktif yang sebelumnya gagal di Letos).
+- Mode `--engine sqlcipher` hanya untuk akses dengan kunci dan parameter yang sah setelah driver diverifikasi; jangan mengulang pengujian tanpa prasyarat itu.
+
+Gerbang berikutnya: validasi SQLCipher sintetis menggunakan driver terverifikasi, lalu pengujian konektor langsung dengan salinan ARKAS dan akses yang diizinkan, kemudian pemetaan transaksi dan rekonsiliasi. Belum ada rilis atau merge main.
