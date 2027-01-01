@@ -39,3 +39,20 @@ Audit metadata instalasi operator menunjukkan Electron, app.asar, direktori reso
 
 ## Opsi adaptasi internal (belum disetujui)
 Pemeriksaan ulang README pada tag v1.4.8 (https://github.com/rofiq2774/Aplikasi-SPJ-BOSP-v2/blob/v1.4.8/README.md#lisensi) menunjukkan izin penggunaan, penyalinan dan modifikasi untuk kebutuhan internal sekolah/instansi pemerintahan dengan atribusi dan pembatasan distribusi. Ini bukan lisensi GPL-3.0 yang kompatibel untuk redistribusi publik. Opsi: adaptasi lokal aplikasi pembanding untuk format dokumen kabupaten, dengan fungsi sinkronisasi normal tetap utuh, tanpa ekstraksi kunci atau perubahan kontrol akses; pisahkan sepenuhnya dari repository publik DASI SPJ. Perlu keputusan pemilik proyek sebelum mengubah arsitektur atau lingkup distribusi. Izin hak cipta perangkat lunak tidak merupakan izin melewati proteksi ARKAS. Dokumentasi resmi yang ditemukan belum menyediakan API baca pihak ketiga umum. Konektor independen publik tetap belum lulus uji ARKAS aktif. Tidak ada kode pembanding disalin, tidak ada data sekolah dipublikasikan, tidak ada perubahan lisensi, dan tidak ada merge main.
+
+
+## Adaptasi internal — persetujuan pemilik 1 Januari 2027
+Pemilik menyetujui kajian adaptasi internal SPJ BOSP v1.4.8, terpisah dari DASI SPJ publik. Dasar lisensi: README dan frontend/license.txt pada tag tersebut. Pertahankan atribusi, tidak mengubah mekanisme proteksi atau mengambil kunci, dan tidak menerbitkan kode pihak ketiga pada repo ini. Otorisasi akses ARKAS harus dipastikan tersendiri.
+
+Audit sumber publik pada tag v1.4.8 melalui konektor GitHub:
+- frontend/src/spjConfig.js: kategori belanja, dokumen wajib/opsional, foto dan field lampiran.
+- frontend/src/pdf/spjPdf.js: renderer pdfmake; buildKwitansiSection, buildBastSection, buildRabSection, lampiran, buildSpjDocumentDefinition; payload dan pengaturan kertas harus dipertahankan atau diuji saat perubahan format.
+- backend/main.py: kumpulkan_data_spj dan endpoint GET /kwitansi/{id}/spj-data menyiapkan payload; PDF legacy dinonaktifkan. frontend/src/app.js menggunakan buildSpjPdf untuk mencetak.
+- frontend/tests/spjPdf.font.test.mjs: regresi dokumen, font, kategori, pergantian halaman, tanda tangan. Tidak dijalankan pada audit ini.
+- root dan frontend package-lock.json tersedia; backend/requirements.txt tidak seluruhnya dipin; backend/main.spec tersedia. Build upstream memakai Python 3.10 x64, PyInstaller, Vite, Electron-builder/NSIS. Runtime aktual belum diuji.
+- backend/database.py menyimpan data produksi di LOCALAPPDATA/AplikasiSPJ dan mode development di folder backend. Upload serta log diturunkan dari BASE_DIR. frontend/index.js menyimpan konfigurasi di Electron userData dan versi paket memeriksa update upstream. Backend bind 127.0.0.1 dengan port dinamis.
+- Sumber publik: https://github.com/rofiq2774/Aplikasi-SPJ-BOSP-v2/tree/v1.4.8 .
+
+Urutan: checkout lokal terpisah, pastikan profil Electron/data backend serta updater adaptasi tidak bertabrakan dengan aplikasi asli, pertahankan baseline dan atribusi, tinjau dependensi dan jalankan tes sintetis, sesuaikan renderer dan konfigurasi berdasarkan contoh dokumen daerah yang disetujui, uji regresi dan hasil cetak, uji alur normal sinkronisasi hanya jika akses diizinkan dan menggunakan salinan lokal. Tidak memakai data asli di GitHub. Foto bukti wajib autentik; jangan menghasilkan bukti transaksi fiktif. Jangan mengganti format daerah berdasarkan dugaan.
+
+Batas audit: clone dari lingkungan eksekusi gagal karena DNS github.com tidak tersedia; pembacaan file tertentu melalui konektor berhasil. Tidak ada perubahan kode upstream, instalasi, pengujian Windows atau build baru. Format daerah belum diterima dalam tahap ini. Tidak ada merge atau rilis.
